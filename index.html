@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「오늘도 일본어」 첫 멤버 신청서</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Retro Pop Theme inspired by the user's uploaded poster */
+    :root {
+      --bg-color: #FDF8F5; /* Soft beige */
+      --text-color: #1E2B4B; /* Deep Navy */
+      --accent-red: #E63946; /* Vibrant Red */
+      --accent-light: #FDBDC5; /* Soft pink */
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    
+    /* Neo-brutalism design elements */
+    .neo-border {
+      border: 3px solid var(--text-color);
+      box-shadow: 4px 4px 0px var(--text-color);
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .neo-border:focus-within {
+      box-shadow: 6px 6px 0px var(--accent-red);
+      transform: translate(-2px, -2px);
+      outline: none;
+    }
+    
+    .neo-button {
+      background-color: var(--accent-red);
+      color: white;
+      border: 3px solid var(--text-color);
+      box-shadow: 4px 4px 0px var(--text-color);
+      transition: all 0.1s ease;
+    }
+    .neo-button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--text-color);
+    }
+    .neo-button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--text-color);
+    }
+    
+    .neo-button-secondary {
+      background-color: white;
+      color: var(--text-color);
+      border: 3px solid var(--text-color);
+      box-shadow: 4px 4px 0px var(--text-color);
+      transition: all 0.1s ease;
+    }
+    .neo-button-secondary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--text-color);
+    }
+    .neo-button-secondary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--text-color);
+    }
+    
+    /* Step animations */
+    .step-container {
+      display: none;
+      animation: slideUp 0.5s ease-out forwards;
+    }
+    .step-container.active {
+      display: block;
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Custom Checkbox/Radio */
+    .custom-choice input:checked + div {
+      background-color: var(--accent-red);
+      color: white;
+      border-color: var(--text-color);
+      box-shadow: 4px 4px 0px var(--text-color);
+      transform: translate(-2px, -2px);
+    }
+    .custom-choice div {
+      border: 3px solid var(--text-color);
+      box-shadow: 2px 2px 0px var(--text-color);
+      transition: all 0.15s ease;
+    }
+    .custom-choice:hover input:not(:checked) + div {
+      background-color: #f0e6e1;
+    }
+
+    /* Single Choice Radio (Different active color) */
+    .custom-choice.radio input:checked + div {
+      background-color: var(--text-color);
+      color: white;
+    }
+    
+    .input-line {
+      border: none;
+      border-bottom: 3px solid var(--text-color);
+      background: transparent;
+      border-radius: 0;
+      padding: 8px 0;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .input-line:focus {
+      border-bottom-color: var(--accent-red);
+    }
+
+    /* Hide scrollbar for clean look */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-color); }
+    ::-webkit-scrollbar-thumb { background: var(--text-color); border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Progress Bar -->
+  <div class="h-3 w-full bg-white fixed top-0 z-50" style="border-bottom: 3px solid #1E2B4B;">
+    <div id="progress-bar" class="h-full bg-[#E63946] transition-all duration-500 ease-out w-0"></div>
+  </div>
+
+  <main class="flex-1 w-full max-w-3xl mx-auto px-6 py-16 flex flex-col justify-center min-h-screen">
+    
+    <form id="app-form" class="w-full relative pb-20">
+      
+      <!-- STEP 0: Intro -->
+      <div class="step-container active" id="step-0">
+        <div class="mb-10 text-center">
+          <div class="inline-block px-4 py-1 bg-[#FDBDC5] text-[#1E2B4B] rounded-full text-sm font-bold mb-6 transform -rotate-3" style="border: 3px solid #1E2B4B;">
+            첫 멤버 신청서
+          </div>
+          <h1 class="text-6xl font-black mb-8 leading-tight tracking-tight">
+            こんにちは！<br>
+            <span class="text-[#E63946]">오늘도 일본어</span>
+          </h1>
+          <div class="text-left text-lg leading-relaxed font-medium p-8 bg-white neo-border rounded-2xl space-y-4">
+            <p>일본어를 잘해도, 이제 막 히라가나를 시작해도 괜찮아요.</p>
+            <p>「오늘도 일본어」는 일본어 공부부터 회화, 애니·드라마, 일본 문화까지 <br>
+            <strong class="text-[#E63946] bg-[#FDBDC5] px-2 py-0.5 mt-1 inline-block">좋아하는 걸 함께 나누면서 자연스럽게 일본어와 친해지는 모임</strong>입니다.</p>
+            <p class="pt-4 font-bold">몇 가지 질문으로 여러분을 가볍게 알아볼게요!</p>
+          </div>
+        </div>
+        <button type="button" class="neo-button w-full py-5 text-2xl font-black rounded-2xl" onclick="goToStep(1)">
+          신청 시작하기 👉
+        </button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="step-container" id="step-1">
+        <div class="inline-block px-3 py-1 bg-[#1E2B4B] text-white font-bold rounded-lg mb-6 text-sm tracking-wider">STEP 1. 당신의 일본 취향은?</div>
+        
+        <div class="space-y-12 mb-12">
+          <!-- Q1 -->
+          <div>
+            <label class="block text-2xl font-black mb-3">1. 일본에 딱 하루 떨어진다면, 가장 먼저 뭐 하고 싶나요?</label>
+            <p class="text-sm text-gray-500 mb-4 font-bold bg-white inline-block px-2 py-1 rounded border border-gray-300">예) 편의점 털기 / 현지 이자카야 가기 / 애니 성지순례 / 일본 친구 만들기 / 맛집 투어</p>
+            <textarea class="w-full p-5 bg-white neo-border rounded-xl text-lg resize-none" rows="3" placeholder="자유롭게 적어주세요!"></textarea>
+          </div>
+          
+          <!-- Q2 -->
+          <div>
+            <label class="block text-2xl font-black mb-3">2. 요즘 관심 있는 일본 콘텐츠가 있나요?</label>
+            <p class="text-sm font-bold text-[#E63946] mb-4 bg-[#FDBDC5] inline-block px-3 py-1 rounded-full border-2 border-[#1E2B4B]">* 복수 선택 가능</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Options -->
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white text-lg">📺 애니메이션</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white text-lg">🎬 일본 드라마·영화</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white text-lg">🎧 J-POP</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white text-lg">✈️ 일본 여행</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white text-lg">🍣 일본 음식</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white text-lg">👗 일본 패션·뷰티</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white text-lg">🎮 게임</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white text-lg">🗣️ 일본어 자체가 재밌어요</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white text-lg">👀 알아가고 싶어요</div></label>
+              <label class="custom-choice cursor-pointer flex items-center justify-center bg-white rounded-xl px-4 py-2" style="border: 3px solid #1E2B4B; box-shadow: 2px 2px 0px #1E2B4B;">
+                <span class="font-bold whitespace-nowrap mr-2">기타:</span>
+                <input type="text" class="w-full bg-transparent outline-none border-b-2 border-[#1E2B4B] font-bold" placeholder="직접 입력">
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex gap-4">
+          <button type="button" class="neo-button-secondary py-4 px-6 font-bold rounded-xl w-1/3 text-lg" onclick="goToStep(0)">이전</button>
+          <button type="button" class="neo-button py-4 px-6 font-bold rounded-xl w-2/3 text-lg" onclick="goToStep(2)">다음으로</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-container" id="step-2">
+        <div class="inline-block px-3 py-1 bg-[#1E2B4B] text-white font-bold rounded-lg mb-6 text-sm tracking-wider">STEP 2. 일본어 레벨 체크!</div>
+        
+        <div class="space-y-12 mb-12">
+          <!-- Q3 -->
+          <div>
+            <label class="block text-2xl font-black mb-4">3. 지금 내 일본어를 한마디로 표현한다면?</label>
+            <div class="flex flex-col gap-3">
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg text-left pl-6">🌱 Lv.1 「こんにちは」 정도는 압니다</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg text-left pl-6">📗 Lv.2 히라가나·가타카나는 읽어요</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg text-left pl-6">💬 Lv.3 간단한 문장이나 회화는 가능해요</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg text-left pl-6">🗣️ Lv.4 일본어로 어느 정도 대화할 수 있어요</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg text-left pl-6">📝 Lv.5 JLPT 준비/응시 경험이 있어요</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg text-left pl-6">🔥 Lv.MAX 일본어 꽤 자신 있습니다</div></label>
+            </div>
+          </div>
+          
+          <!-- Q4 -->
+          <div>
+            <label class="block text-2xl font-black mb-3">4. 일본어를 시작했거나 공부하고 싶은 이유가 궁금해요!</label>
+            <textarea class="w-full p-5 bg-white neo-border rounded-xl text-lg resize-none" rows="3" placeholder="가볍게 적어주세요 :)"></textarea>
+          </div>
+        </div>
+        
+        <div class="flex gap-4">
+          <button type="button" class="neo-button-secondary py-4 px-6 font-bold rounded-xl w-1/3 text-lg" onclick="goToStep(1)">이전</button>
+          <button type="button" class="neo-button py-4 px-6 font-bold rounded-xl w-2/3 text-lg" onclick="goToStep(3)">다음으로</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-container" id="step-3">
+        <div class="inline-block px-3 py-1 bg-[#1E2B4B] text-white font-bold rounded-lg mb-6 text-sm tracking-wider">STEP 3. 같이 뭐 해볼까요?</div>
+        
+        <div class="space-y-12 mb-12">
+          <!-- Q5 -->
+          <div>
+            <label class="block text-2xl font-black mb-3">5. 「오늘도 일본어」에서 가장 해보고 싶은 활동은?</label>
+            <p class="text-sm font-bold text-[#E63946] mb-4 bg-[#FDBDC5] inline-block px-3 py-1 rounded-full border-2 border-[#1E2B4B]">* 최대 3개 선택</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white">같이 JLPT 공부하기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white">일본어 회화 데이</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white">애니·일드 같이 보기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white">J-POP으로 일본어 공부하기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white">일본 음식 먹으러 가기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white">일본어 게임·밸런스 게임</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white">일본 여행 계획 짜보기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white">일본 유학생과 문화 교류</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 rounded-xl text-center font-bold bg-white">멤버들이 기획하는 번개 모임</div></label>
+              <label class="custom-choice cursor-pointer flex items-center justify-center bg-white rounded-xl px-4 py-2" style="border: 3px solid #1E2B4B; box-shadow: 2px 2px 0px #1E2B4B;">
+                <span class="font-bold whitespace-nowrap mr-2">기타:</span>
+                <input type="text" class="w-full bg-transparent outline-none border-b-2 border-[#1E2B4B] font-bold" placeholder="입력">
+              </label>
+            </div>
+          </div>
+          
+          <!-- Q6 -->
+          <div>
+            <label class="block text-2xl font-black mb-4">6. 모임에서 나는 어떤 캐릭터에 가까울까요?</label>
+            <div class="flex flex-col gap-3">
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg">처음엔 조용하지만 친해지면 말 많아지는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg">먼저 말 걸고 분위기 만드는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg">리액션 하나는 자신 있는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg">공부할 때 은근 열심히 하는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg">재밌는 거 있으면 일단 참여하는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 rounded-xl font-bold bg-white text-lg">그냥 맛있는 거 먹으면서 친해지고 싶은 타입</div></label>
+            </div>
+          </div>
+
+          <!-- Q7 -->
+          <div>
+            <label class="block text-2xl font-black mb-3">7. 첫 모임에서 이런 게 있으면 덜 어색할 것 같다!</label>
+            <p class="text-sm text-gray-600 mb-3 font-medium">첫 멤버들이 같이 만드는 모임이라 여러분의 의견이 궁금해요 :)</p>
+            <textarea class="w-full p-5 bg-white neo-border rounded-xl text-lg resize-none" rows="2" placeholder="자유롭게 적어주세요!"></textarea>
+          </div>
+        </div>
+        
+        <div class="flex gap-4">
+          <button type="button" class="neo-button-secondary py-4 px-6 font-bold rounded-xl w-1/3 text-lg" onclick="goToStep(2)">이전</button>
+          <button type="button" class="neo-button py-4 px-6 font-bold rounded-xl w-2/3 text-lg" onclick="goToStep(4)">다음으로</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-container" id="step-4">
+        <div class="inline-block px-3 py-1 bg-[#1E2B4B] text-white font-bold rounded-lg mb-6 text-sm tracking-wider">STEP 4. 기본 정보</div>
+        
+        <div class="bg-white p-8 neo-border rounded-2xl mb-12 space-y-10">
+          <div>
+            <label class="block text-xl font-black mb-2">8. 이름</label>
+            <input type="text" class="w-full input-line text-2xl font-bold text-[#1E2B4B]" placeholder="홍길동">
+          </div>
+          <div>
+            <label class="block text-xl font-black mb-2">9. 나이</label>
+            <input type="text" class="w-full input-line text-2xl font-bold text-[#1E2B4B]" placeholder="00년생 또는 00세">
+          </div>
+          <div>
+            <label class="block text-xl font-black mb-4">10. 성별</label>
+            <div class="flex gap-4">
+              <label class="custom-choice radio cursor-pointer flex-1"><input type="radio" name="gender" class="hidden"><div class="p-3 rounded-xl font-bold bg-white text-center">남성</div></label>
+              <label class="custom-choice radio cursor-pointer flex-1"><input type="radio" name="gender" class="hidden"><div class="p-3 rounded-xl font-bold bg-white text-center">여성</div></label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xl font-black mb-2">11. 학교 / 직업</label>
+            <p class="text-sm text-gray-500 mb-2 font-bold">예) OO대학교 / 대학생, 직장인 등</p>
+            <input type="text" class="w-full input-line text-xl font-bold text-[#1E2B4B]" placeholder="입력해주세요">
+          </div>
+          <div>
+            <label class="block text-xl font-black mb-2">12. 주로 활동하는 지역</label>
+            <p class="text-sm text-gray-500 mb-2 font-bold">예) 신촌 / 건대 / 강남 / 서울 동북권</p>
+            <input type="text" class="w-full input-line text-xl font-bold text-[#1E2B4B]" placeholder="입력해주세요">
+          </div>
+          <div>
+            <label class="block text-xl font-black mb-2">13. 연락 가능한 전화번호</label>
+            <input type="tel" class="w-full input-line text-xl font-bold text-[#1E2B4B]" placeholder="010-0000-0000">
+          </div>
+        </div>
+        
+        <div class="flex gap-4">
+          <button type="button" class="neo-button-secondary py-4 px-6 font-bold rounded-xl w-1/3 text-lg" onclick="goToStep(3)">이전</button>
+          <button type="button" class="neo-button py-4 px-6 font-bold rounded-xl w-2/3 text-lg" onclick="goToStep(5)">다음으로</button>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-container" id="step-5">
+        <div class="inline-block px-3 py-1 bg-[#E63946] text-white font-bold rounded-lg mb-6 text-sm tracking-wider" style="border: 2px solid #1E2B4B;">마지막 확인!</div>
+        
+        <div class="space-y-8 mb-12">
+          <!-- Check 1 -->
+          <div class="p-6 bg-[#FDBDC5] neo-border rounded-xl">
+            <h3 class="text-xl font-black mb-3">📌 활동 관련 확인</h3>
+            <p class="mb-4 font-medium leading-relaxed">
+              「오늘도 일본어」는 <strong class="bg-white px-1">월 2회 정도</strong> 모임을 진행하며, <br>구체적인 장소와 일정은 멤버들과 조율해 결정합니다.
+            </p>
+            <label class="flex items-center cursor-pointer group">
+              <div class="w-6 h-6 border-2 border-[#1E2B4B] bg-white rounded flex items-center justify-center mr-3 group-hover:bg-gray-100 transition-colors">
+                <input type="checkbox" class="opacity-0 absolute w-0 h-0" id="chk1" onchange="toggleCheck(this)">
+                <svg class="w-4 h-4 text-[#E63946] hidden pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <span class="font-bold text-lg cursor-pointer">확인했습니다.</span>
+            </label>
+          </div>
+
+          <!-- Check 2 -->
+          <div class="p-6 bg-white neo-border rounded-xl">
+            <h3 class="text-xl font-black mb-3 text-[#E63946]">⚠️ 꼭 확인해주세요!</h3>
+            <p class="mb-4 font-medium leading-relaxed">
+              「오늘도 일본어」는 일본어와 일본 문화를 함께 즐기기 위한 소모임입니다.<br><br>
+              종교·정치 관련 활동 및 권유, 다단계·투자·보험 등의 영업 및 홍보, 모임 취지와 무관한 활동은 제한됩니다.
+            </p>
+            <label class="flex items-center cursor-pointer group">
+              <div class="w-6 h-6 border-2 border-[#1E2B4B] bg-white rounded flex items-center justify-center mr-3 group-hover:bg-gray-100 transition-colors">
+                <input type="checkbox" class="opacity-0 absolute w-0 h-0" id="chk2" onchange="toggleCheck(this)">
+                <svg class="w-4 h-4 text-[#E63946] hidden pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <span class="font-bold text-lg cursor-pointer">위 내용을 확인했으며 동의합니다.</span>
+            </label>
+          </div>
+
+          <!-- Q14 -->
+          <div>
+            <h3 class="text-3xl font-black mb-4">最後に!</h3>
+            <label class="block text-xl font-bold mb-3">14. 「오늘도 일본어」에서 어떤 사람들을 만나고 싶나요?</label>
+            <textarea class="w-full p-5 bg-white neo-border rounded-xl text-lg resize-none" rows="3" placeholder="편하게 적어주세요 :)"></textarea>
+          </div>
+        </div>
+        
+        <div class="flex gap-4">
+          <button type="button" class="neo-button-secondary py-4 px-6 font-bold rounded-xl w-1/3 text-lg" onclick="goToStep(4)">이전</button>
+          <button type="button" class="neo-button py-4 px-6 font-bold rounded-xl w-2/3 text-2xl" onclick="submitForm()">제출하기 🚀</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS STEP -->
+      <div class="step-container text-center py-10" id="step-6">
+        <div class="text-6xl mb-6">🎉</div>
+        <h2 class="text-5xl font-black mb-6 text-[#E63946]">신청 완료!</h2>
+        <div class="p-8 bg-white neo-border rounded-2xl inline-block max-w-lg mx-auto text-left mb-8">
+          <p class="text-xl font-bold mb-2">上手じゃなくても大丈夫！</p>
+          <p class="text-2xl font-black text-[#1E2B4B] mb-6">잘하지 않아도 괜찮아요. 같이 시작해요.</p>
+          <p class="text-lg font-medium text-gray-700">
+            소중한 신청서를 꼼꼼히 읽고<br>빠른 시일 내에 연락드리겠습니다!<br><br>
+            첫 멤버들과 함께 만들어갈 「오늘도 일본어」에서 만나요!
+          </p>
+        </div>
+      </div>
+
+    </form>
+  </main>
+
+  <script>
+    const totalSteps = 5; // 0 to 5 (6 is success)
+    
+    function updateProgress(step) {
+      const progressBar = document.getElementById('progress-bar');
+      if (step === 0) {
+        progressBar.style.width = '0%';
+      } else if (step === 6) {
+        progressBar.style.width = '100%';
+      } else {
+        const percentage = (step / totalSteps) * 100;
+        progressBar.style.width = percentage + '%';
+      }
+    }
+
+    function goToStep(step) {
+      // Hide all steps
+      document.querySelectorAll('.step-container').forEach(el => {
+        el.classList.remove('active');
+      });
+      // Show target step
+      document.getElementById('step-' + step).classList.add('active');
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Update Progress
+      updateProgress(step);
+    }
+
+    function toggleCheck(checkbox) {
+      const svg = checkbox.nextElementSibling;
+      if(checkbox.checked) {
+        svg.classList.remove('hidden');
+      } else {
+        svg.classList.add('hidden');
+      }
+    }
+
+    function submitForm() {
+      // In a real scenario, you'd validate and send data to a server here.
+      goToStep(6);
+      
+      // trigger some confetti or simple effect
+      document.body.style.backgroundColor = '#FDBDC5';
+      setTimeout(() => {
+        document.body.style.backgroundColor = 'var(--bg-color)';
+      }, 500);
+    }
+  </script>
+</body>
+</html>
