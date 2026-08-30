@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「오늘도 일본어」 관리자 페이지</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg-color: #F3F4F6;
+      --text-color: #1F2937;
+      --accent-main: #FF7E67;
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 50;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex flex-col">
+
+  <!-- Login Screen -->
+  <div id="login-screen" class="flex-1 flex items-center justify-center">
+    <div class="bg-white p-8 rounded-2xl shadow-lg max-w-sm w-full text-center border-4 border-gray-100">
+      <h2 class="text-2xl font-black mb-6 text-gray-800">🔒 관리자 로그인</h2>
+      <input type="password" id="password-input" class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 mb-4 text-center text-xl tracking-[0.2em] font-bold focus:border-[#FF7E67] focus:outline-none transition" placeholder="비밀번호 입력" onkeypress="if(event.key === 'Enter') checkPassword()">
+      <button onclick="checkPassword()" class="w-full bg-gray-800 text-white font-bold py-3 rounded-lg hover:bg-gray-900 transition shadow">확인</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="app" class="hidden w-full max-w-7xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+    <div class="p-6 border-b border-gray-200 flex flex-col sm:flex-row sm:justify-between sm:items-center bg-gray-50 gap-4">
+      <h1 class="text-2xl font-black text-gray-800 tracking-tight">📋 신청서 접수 현황</h1>
+      <div class="flex items-center gap-4">
+        <div id="status" class="text-sm font-bold text-gray-500 bg-gray-200 px-3 py-1 rounded-full">데이터 불러오는 중...</div>
+        <button onclick="loadData()" class="px-4 py-2 bg-gray-800 text-white text-sm font-bold rounded hover:bg-gray-700 transition">새로고침</button>
+      </div>
+    </div>
+    
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[800px]">
+        <thead>
+          <tr class="bg-gray-100 text-gray-600 text-sm tracking-wider">
+            <th class="p-4 font-bold border-b">제출일</th>
+            <th class="p-4 font-bold border-b">이름</th>
+            <th class="p-4 font-bold border-b">나이/성별</th>
+            <th class="p-4 font-bold border-b">연락처</th>
+            <th class="p-4 font-bold border-b">일본어 레벨</th>
+            <th class="p-4 font-bold border-b text-center">상세보기</th>
+          </tr>
+        </thead>
+        <tbody id="table-body" class="divide-y divide-gray-200">
+          <!-- Data will be injected here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="p-5 border-b flex justify-between items-center bg-gray-50">
+        <h2 class="text-xl font-black" id="modal-title">상세 신청 내용</h2>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-800 font-bold text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 flex-1 bg-white" id="modal-content">
+        <!-- Details injected here -->
+      </div>
+      <div class="p-4 border-t bg-gray-50 text-right">
+        <button onclick="closeModal()" class="px-6 py-2.5 bg-gray-800 text-white hover:bg-gray-900 rounded-lg font-bold transition shadow">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD-RbvSoU3-VAjvThJqE3xBo5WMFHEEWEo",
+      authDomain: "oneuldo-jp.firebaseapp.com",
+      projectId: "oneuldo-jp",
+      storageBucket: "oneuldo-jp.firebasestorage.app",
+      messagingSenderId: "853064973740",
+      appId: "1:853064973740:web:7b26822677b9a55b11ce09"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let allData = [];
+
+    window.loadData = async function() {
+      const statusEl = document.getElementById('status');
+      const tbody = document.getElementById('table-body');
+      
+      statusEl.innerText = "데이터 불러오는 중...";
+      
+      try {
+        const q = query(collection(db, "applications"), orderBy("timestamp", "desc"));
+        const querySnapshot = await getDocs(q);
+        
+        allData = [];
+        tbody.innerHTML = '';
+        
+        if (querySnapshot.empty) {
+          statusEl.innerText = "접수 0건";
+          tbody.innerHTML = '<tr><td colspan="6" class="p-10 text-center text-gray-500 font-medium">아직 접수된 신청서가 없습니다.</td></tr>';
+          return;
+        }
+
+        querySnapshot.forEach((doc) => {
+          const data = doc.data();
+          data.id = doc.id;
+          allData.push(data);
+          
+          let dateStr = '알 수 없음';
+          if (data.timestamp) {
+            const date = new Date(data.timestamp.toDate());
+            dateStr = `${date.getFullYear()}.${String(date.getMonth()+1).padStart(2,'0')}.${String(date.getDate()).padStart(2,'0')} ${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`;
+          }
+          
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-gray-50 transition cursor-pointer';
+          tr.onclick = (e) => {
+             if(e.target.tagName !== 'BUTTON') {
+                 openModal(data.id);
+             }
+          };
+          
+          tr.innerHTML = `
+            <td class="p-4 text-sm text-gray-500 font-medium">${dateStr}</td>
+            <td class="p-4 font-bold text-gray-900 text-lg">${data.q8_name || '-'}</td>
+            <td class="p-4 text-sm font-medium text-gray-700">${data.q9_age || '-'} / ${data.q10_gender || '-'}</td>
+            <td class="p-4 text-sm text-gray-700 font-medium">${data.q13_phone || '-'}</td>
+            <td class="p-4"><span class="bg-orange-100 text-orange-800 py-1 px-3 rounded-full text-xs font-bold whitespace-nowrap">${data.q3_level ? data.q3_level.split(' ')[0] : '-'}</span></td>
+            <td class="p-4 text-center">
+              <button onclick="openModal('${data.id}')" class="px-4 py-2 bg-[#FF7E67] text-white text-sm font-bold rounded-lg shadow hover:bg-[#ff674d] transition active:scale-95">
+                상세보기
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+        
+        statusEl.innerText = `총 ${allData.length}건 접수됨`;
+        statusEl.classList.add('bg-blue-100', 'text-blue-800');
+        statusEl.classList.remove('bg-gray-200', 'text-gray-500');
+      } catch (error) {
+        console.error("Error fetching data: ", error);
+        
+        // Handle indexing error (Firestore requires composite index sometimes, though not here as it's single field order)
+        let errorMsg = "오류 발생";
+        if (error.message.includes("index")) {
+           errorMsg = "인덱스 설정이 필요합니다. 콘솔 로그의 링크를 클릭하세요.";
+        }
+        statusEl.innerText = errorMsg;
+        statusEl.classList.add('bg-red-100', 'text-red-800');
+      }
+    }
+
+    window.openModal = function(id) {
+      const data = allData.find(d => d.id === id);
+      if (!data) return;
+      
+      const content = document.getElementById('modal-content');
+      
+      const renderField = (label, value, fullWidth=false) => {
+        if (Array.isArray(value)) value = value.join(', ');
+        return `
+          <div class="${fullWidth ? 'col-span-2' : ''} bg-gray-50 p-4 rounded-xl border border-gray-100">
+            <div class="text-xs font-bold text-gray-400 mb-1.5 uppercase tracking-wider">${label}</div>
+            <div class="text-gray-800 font-medium whitespace-pre-wrap leading-relaxed">${value || '<span class="text-gray-300 italic">미입력</span>'}</div>
+          </div>
+        `;
+      };
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+          ${renderField('이름', data.q8_name)}
+          ${renderField('나이 / 성별', (data.q9_age||'') + ' / ' + (data.q10_gender||''))}
+          ${renderField('연락처', data.q13_phone)}
+          ${renderField('학교 / 직업', data.q11_job)}
+          ${renderField('주 활동 지역', data.q12_region)}
+          ${renderField('일본어 레벨', data.q3_level)}
+        </div>
+        
+        <h3 class="font-black text-lg text-gray-800 mb-3 mt-8 pb-2 border-b">📝 설문 응답 내용</h3>
+        <div class="flex flex-col gap-3">
+          ${renderField('일본에 하루 떨어진다면?', data.q1_day_in_japan, true)}
+          ${renderField('관심 있는 일본 콘텐츠', data.q2_interests, true)}
+          ${renderField('일본어를 시작한 이유', data.q4_reason, true)}
+          ${renderField('해보고 싶은 활동', data.q5_activities, true)}
+          ${renderField('모임 내 캐릭터', data.q6_character, true)}
+          ${renderField('첫 모임 어색함을 풀 아이디어', data.q7_icebreaking, true)}
+          ${renderField('만나고 싶은 사람들', data.q14_people, true)}
+        </div>
+      `;
+      
+      document.getElementById('detail-modal').classList.add('active');
+    }
+
+    window.closeModal = function() {
+      document.getElementById('detail-modal').classList.remove('active');
+    }
+
+    window.checkPassword = function() {
+      const pwd = document.getElementById('password-input').value;
+      if (pwd === '00347') {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app').classList.remove('hidden');
+        loadData();
+      } else {
+        alert('비밀번호가 일치하지 않습니다.');
+        document.getElementById('password-input').value = '';
+        document.getElementById('password-input').focus();
+      }
+    }
+  </script>
+</body>
+</html>

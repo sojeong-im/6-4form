@@ -173,7 +173,7 @@
           <div>
             <label class="block text-2xl font-black mb-3">1. 일본에 딱 하루 떨어진다면, 가장 먼저 뭐 하고 싶나요?</label>
             <p class="text-sm text-gray-500 mb-4 font-bold bg-white inline-block px-3 py-1 rounded-full border border-gray-300">예) 편의점 털기 / 현지 이자카야 가기 / 애니 성지순례 / 일본 친구 만들기 / 맛집 투어</p>
-            <textarea class="w-full p-5 kawaii-box text-lg resize-none outline-none" rows="3" placeholder="자유롭게 적어주세요!"></textarea>
+            <textarea id="q1" class="w-full p-5 kawaii-box text-lg resize-none outline-none" rows="3" placeholder="자유롭게 적어주세요!"></textarea>
           </div>
           
           <!-- Q2 -->
@@ -181,18 +181,18 @@
             <label class="block text-2xl font-black mb-3">2. 요즘 관심 있는 일본 콘텐츠가 있나요?</label>
             <p class="text-sm font-bold mb-4 inline-block px-3 py-1 rounded-full border-2" style="color: var(--accent-main); border-color: var(--accent-main); background-color: white;">복수 선택 가능</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">애니메이션</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본 드라마·영화</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">J-POP</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본 여행</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본 음식</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본 패션·뷰티</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">게임</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본어 자체가 재밌어요</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">알아가고 싶어요</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q2" value="애니메이션" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">애니메이션</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q2" value="일본 드라마·영화" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본 드라마·영화</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q2" value="J-POP" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">J-POP</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q2" value="일본 여행" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본 여행</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q2" value="일본 음식" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본 음식</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q2" value="일본 패션·뷰티" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본 패션·뷰티</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q2" value="게임" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">게임</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q2" value="일본어 자체가 재밌어요" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">일본어 자체가 재밌어요</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q2" value="알아가고 싶어요" class="hidden"><div class="p-4 bg-white text-center font-bold text-lg">알아가고 싶어요</div></label>
               <label class="custom-choice cursor-pointer flex items-center justify-center bg-white px-4 py-2">
                 <span class="font-bold whitespace-nowrap mr-2">기타:</span>
-                <input type="text" class="w-full bg-transparent outline-none border-b-2 font-bold" style="border-color: var(--text-color);" placeholder="직접 입력">
+                <input type="text" id="q2_other" class="w-full bg-transparent outline-none border-b-2 font-bold" style="border-color: var(--text-color);" placeholder="직접 입력">
               </label>
             </div>
           </div>
@@ -213,19 +213,19 @@
           <div>
             <label class="block text-2xl font-black mb-4">3. 지금 내 일본어를 한마디로 표현한다면?</label>
             <div class="flex flex-col gap-3">
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.1 「こんにちは」 정도는 압니다</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.2 히라가나·가타카나는 읽어요</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.3 간단한 문장이나 회화는 가능해요</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.4 일본어로 어느 정도 대화할 수 있어요</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.5 JLPT 준비/응시 경험이 있어요</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.MAX 일본어 꽤 자신 있습니다</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" value="Lv.1 「こんにちは」 정도는 압니다" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.1 「こんにちは」 정도는 압니다</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" value="Lv.2 히라가나·가타카나는 읽어요" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.2 히라가나·가타카나는 읽어요</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" value="Lv.3 간단한 문장이나 회화는 가능해요" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.3 간단한 문장이나 회화는 가능해요</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" value="Lv.4 일본어로 어느 정도 대화할 수 있어요" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.4 일본어로 어느 정도 대화할 수 있어요</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" value="Lv.5 JLPT 준비/응시 경험이 있어요" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.5 JLPT 준비/응시 경험이 있어요</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="level" value="Lv.MAX 일본어 꽤 자신 있습니다" class="hidden"><div class="p-4 font-bold bg-white text-lg text-left pl-6">Lv.MAX 일본어 꽤 자신 있습니다</div></label>
             </div>
           </div>
           
           <!-- Q4 -->
           <div>
             <label class="block text-2xl font-black mb-3">4. 일본어를 시작했거나 공부하고 싶은 이유가 궁금해요!</label>
-            <textarea class="w-full p-5 kawaii-box text-lg resize-none outline-none" rows="3" placeholder="가볍게 적어주세요 :)"></textarea>
+            <textarea id="q4" class="w-full p-5 kawaii-box text-lg resize-none outline-none" rows="3" placeholder="가볍게 적어주세요 :)"></textarea>
           </div>
         </div>
         
@@ -245,18 +245,18 @@
             <label class="block text-2xl font-black mb-3">5. 「오늘도 일본어」에서 가장 해보고 싶은 활동은?</label>
             <p class="text-sm font-bold mb-4 inline-block px-3 py-1 rounded-full border-2" style="color: var(--accent-main); border-color: var(--accent-main); background-color: white;">최대 3개 선택</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold">같이 JLPT 공부하기</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold">일본어 회화 데이</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold">애니·일드 같이 보기</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold">J-POP으로 일본어 공부하기</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold">일본 음식 먹으러 가기</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold">일본어 게임·밸런스 게임</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold">일본 여행 계획 짜보기</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold">일본 유학생과 문화 교류</div></label>
-              <label class="custom-choice cursor-pointer"><input type="checkbox" class="hidden"><div class="p-4 bg-white text-center font-bold">멤버들이 기획하는 번개 모임</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q5" value="같이 JLPT 공부하기" class="hidden"><div class="p-4 bg-white text-center font-bold">같이 JLPT 공부하기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q5" value="일본어 회화 데이" class="hidden"><div class="p-4 bg-white text-center font-bold">일본어 회화 데이</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q5" value="애니·일드 같이 보기" class="hidden"><div class="p-4 bg-white text-center font-bold">애니·일드 같이 보기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q5" value="J-POP으로 일본어 공부하기" class="hidden"><div class="p-4 bg-white text-center font-bold">J-POP으로 일본어 공부하기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q5" value="일본 음식 먹으러 가기" class="hidden"><div class="p-4 bg-white text-center font-bold">일본 음식 먹으러 가기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q5" value="일본어 게임·밸런스 게임" class="hidden"><div class="p-4 bg-white text-center font-bold">일본어 게임·밸런스 게임</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q5" value="일본 여행 계획 짜보기" class="hidden"><div class="p-4 bg-white text-center font-bold">일본 여행 계획 짜보기</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q5" value="일본 유학생과 문화 교류" class="hidden"><div class="p-4 bg-white text-center font-bold">일본 유학생과 문화 교류</div></label>
+              <label class="custom-choice cursor-pointer"><input type="checkbox" name="q5" value="멤버들이 기획하는 번개 모임" class="hidden"><div class="p-4 bg-white text-center font-bold">멤버들이 기획하는 번개 모임</div></label>
               <label class="custom-choice cursor-pointer flex items-center justify-center bg-white px-4 py-2">
                 <span class="font-bold whitespace-nowrap mr-2">기타:</span>
-                <input type="text" class="w-full bg-transparent outline-none border-b-2 font-bold" style="border-color: var(--text-color);" placeholder="입력">
+                <input type="text" id="q5_other" class="w-full bg-transparent outline-none border-b-2 font-bold" style="border-color: var(--text-color);" placeholder="입력">
               </label>
             </div>
           </div>
@@ -265,12 +265,12 @@
           <div>
             <label class="block text-2xl font-black mb-4">6. 모임에서 나는 어떤 캐릭터에 가까울까요?</label>
             <div class="flex flex-col gap-3">
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 font-bold bg-white text-lg">처음엔 조용하지만 친해지면 말 많아지는 타입</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 font-bold bg-white text-lg">먼저 말 걸고 분위기 만드는 타입</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 font-bold bg-white text-lg">리액션 하나는 자신 있는 타입</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 font-bold bg-white text-lg">공부할 때 은근 열심히 하는 타입</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 font-bold bg-white text-lg">재밌는 거 있으면 일단 참여하는 타입</div></label>
-              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" class="hidden"><div class="p-4 font-bold bg-white text-lg">그냥 맛있는 거 먹으면서 친해지고 싶은 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" value="처음엔 조용하지만 친해지면 말 많아지는 타입" class="hidden"><div class="p-4 font-bold bg-white text-lg">처음엔 조용하지만 친해지면 말 많아지는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" value="먼저 말 걸고 분위기 만드는 타입" class="hidden"><div class="p-4 font-bold bg-white text-lg">먼저 말 걸고 분위기 만드는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" value="리액션 하나는 자신 있는 타입" class="hidden"><div class="p-4 font-bold bg-white text-lg">리액션 하나는 자신 있는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" value="공부할 때 은근 열심히 하는 타입" class="hidden"><div class="p-4 font-bold bg-white text-lg">공부할 때 은근 열심히 하는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" value="재밌는 거 있으면 일단 참여하는 타입" class="hidden"><div class="p-4 font-bold bg-white text-lg">재밌는 거 있으면 일단 참여하는 타입</div></label>
+              <label class="custom-choice radio cursor-pointer"><input type="radio" name="char" value="그냥 맛있는 거 먹으면서 친해지고 싶은 타입" class="hidden"><div class="p-4 font-bold bg-white text-lg">그냥 맛있는 거 먹으면서 친해지고 싶은 타입</div></label>
             </div>
           </div>
 
@@ -278,7 +278,7 @@
           <div>
             <label class="block text-2xl font-black mb-3">7. 첫 모임에서 이런 게 있으면 덜 어색할 것 같다!</label>
             <p class="text-sm text-gray-600 mb-3 font-medium">첫 멤버들이 같이 만드는 모임이라 여러분의 의견이 궁금해요 :)</p>
-            <textarea class="w-full p-5 kawaii-box text-lg resize-none outline-none" rows="2" placeholder="자유롭게 적어주세요!"></textarea>
+            <textarea id="q7" class="w-full p-5 kawaii-box text-lg resize-none outline-none" rows="2" placeholder="자유롭게 적어주세요!"></textarea>
           </div>
         </div>
         
@@ -295,32 +295,32 @@
         <div class="p-8 kawaii-box mb-12 space-y-10">
           <div>
             <label class="block text-xl font-black mb-2">8. 이름</label>
-            <input type="text" class="w-full input-line text-2xl font-bold" style="color: var(--text-color);" placeholder="홍길동">
+            <input type="text" id="q8_name" class="w-full input-line text-2xl font-bold" style="color: var(--text-color);" placeholder="홍길동">
           </div>
           <div>
             <label class="block text-xl font-black mb-2">9. 나이</label>
-            <input type="text" class="w-full input-line text-2xl font-bold" style="color: var(--text-color);" placeholder="00년생 또는 00세">
+            <input type="text" id="q9_age" class="w-full input-line text-2xl font-bold" style="color: var(--text-color);" placeholder="00년생 또는 00세">
           </div>
           <div>
             <label class="block text-xl font-black mb-4">10. 성별</label>
             <div class="flex gap-4">
-              <label class="custom-choice radio cursor-pointer flex-1"><input type="radio" name="gender" class="hidden"><div class="p-3 bg-white font-bold text-center">남성</div></label>
-              <label class="custom-choice radio cursor-pointer flex-1"><input type="radio" name="gender" class="hidden"><div class="p-3 bg-white font-bold text-center">여성</div></label>
+              <label class="custom-choice radio cursor-pointer flex-1"><input type="radio" name="gender" value="남성" class="hidden"><div class="p-3 bg-white font-bold text-center">남성</div></label>
+              <label class="custom-choice radio cursor-pointer flex-1"><input type="radio" name="gender" value="여성" class="hidden"><div class="p-3 bg-white font-bold text-center">여성</div></label>
             </div>
           </div>
           <div>
             <label class="block text-xl font-black mb-2">11. 학교 / 직업</label>
             <p class="text-sm text-gray-500 mb-2 font-bold">예) OO대학교 / 대학생, 직장인 등</p>
-            <input type="text" class="w-full input-line text-xl font-bold" style="color: var(--text-color);" placeholder="입력해주세요">
+            <input type="text" id="q11_job" class="w-full input-line text-xl font-bold" style="color: var(--text-color);" placeholder="입력해주세요">
           </div>
           <div>
             <label class="block text-xl font-black mb-2">12. 주로 활동하는 지역</label>
             <p class="text-sm text-gray-500 mb-2 font-bold">예) 신촌 / 건대 / 강남 / 서울 동북권</p>
-            <input type="text" class="w-full input-line text-xl font-bold" style="color: var(--text-color);" placeholder="입력해주세요">
+            <input type="text" id="q12_region" class="w-full input-line text-xl font-bold" style="color: var(--text-color);" placeholder="입력해주세요">
           </div>
           <div>
             <label class="block text-xl font-black mb-2">13. 연락 가능한 전화번호</label>
-            <input type="tel" class="w-full input-line text-xl font-bold" style="color: var(--text-color);" placeholder="010-0000-0000">
+            <input type="tel" id="q13_phone" class="w-full input-line text-xl font-bold" style="color: var(--text-color);" placeholder="010-0000-0000">
           </div>
         </div>
         
@@ -370,7 +370,7 @@
           <div>
             <h3 class="text-3xl font-black mb-4">最後に!</h3>
             <label class="block text-xl font-bold mb-3">14. 「오늘도 일본어」에서 어떤 사람들을 만나고 싶나요?</label>
-            <textarea class="w-full p-5 kawaii-box text-lg resize-none outline-none" rows="3" placeholder="편하게 적어주세요 :)"></textarea>
+            <textarea id="q14" class="w-full p-5 kawaii-box text-lg resize-none outline-none" rows="3" placeholder="편하게 적어주세요 :)"></textarea>
           </div>
         </div>
         
@@ -435,5 +435,91 @@
       document.body.style.backgroundColor = 'var(--accent-light)';
     }
   </script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+
+      // Your web app's Firebase configuration
+      const firebaseConfig = {
+        apiKey: "AIzaSyD-RbvSoU3-VAjvThJqE3xBo5WMFHEEWEo",
+        authDomain: "oneuldo-jp.firebaseapp.com",
+        projectId: "oneuldo-jp",
+        storageBucket: "oneuldo-jp.firebasestorage.app",
+        messagingSenderId: "853064973740",
+        appId: "1:853064973740:web:7b26822677b9a55b11ce09",
+        measurementId: "G-MT2LKV25NJ"
+      };
+
+      // Firebase 초기화
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const analytics = getAnalytics(app);
+
+      // 기존 submitForm 덮어쓰기
+      window.submitForm = async function() {
+        // 필수 동의 체크
+        const chk1 = document.getElementById('chk1').checked;
+        const chk2 = document.getElementById('chk2').checked;
+        if (!chk1 || !chk2) {
+          alert("마지막 단계의 활동 관련 확인 및 동의 사항에 체크해주세요.");
+          return;
+        }
+
+        // 버튼 비활성화 및 로딩 표시
+        const submitBtn = document.querySelector('button[onclick="submitForm()"]');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = "제출 중...";
+        submitBtn.disabled = true;
+
+        try {
+          // 데이터 수집
+          const q2_checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(el => el.value);
+          const q2_other = document.getElementById('q2_other').value;
+          if (q2_other) q2_checked.push('기타: ' + q2_other);
+
+          const q3_selected = document.querySelector('input[name="level"]:checked');
+          
+          const q5_checked = Array.from(document.querySelectorAll('input[name="q5"]:checked')).map(el => el.value);
+          const q5_other = document.getElementById('q5_other').value;
+          if (q5_other) q5_checked.push('기타: ' + q5_other);
+
+          const q6_selected = document.querySelector('input[name="char"]:checked');
+          const gender_selected = document.querySelector('input[name="gender"]:checked');
+
+          const formData = {
+            q1_day_in_japan: document.getElementById('q1').value,
+            q2_interests: q2_checked,
+            q3_level: q3_selected ? q3_selected.value : '',
+            q4_reason: document.getElementById('q4').value,
+            q5_activities: q5_checked,
+            q6_character: q6_selected ? q6_selected.value : '',
+            q7_icebreaking: document.getElementById('q7').value,
+            q8_name: document.getElementById('q8_name').value,
+            q9_age: document.getElementById('q9_age').value,
+            q10_gender: gender_selected ? gender_selected.value : '',
+            q11_job: document.getElementById('q11_job').value,
+            q12_region: document.getElementById('q12_region').value,
+            q13_phone: document.getElementById('q13_phone').value,
+            q14_people: document.getElementById('q14').value,
+            timestamp: serverTimestamp()
+          };
+
+          // Firestore에 데이터 저장 ('applications' 컬렉션)
+          await addDoc(collection(db, "applications"), formData);
+
+          // 완료 화면으로 이동
+          goToStep(6);
+          document.body.style.backgroundImage = 'none';
+          document.body.style.backgroundColor = 'var(--accent-light)';
+        } catch (e) {
+          console.error("Error adding document: ", e);
+          alert("제출 중 오류가 발생했습니다. 다시 시도해주세요.\n" + e.message);
+          submitBtn.innerText = originalText;
+          submitBtn.disabled = false;
+        }
+      }
+    </script>
 </body>
 </html>
