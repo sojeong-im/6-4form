@@ -159,9 +159,15 @@
             <p class="pt-4 font-bold">몇 가지 질문으로 여러분을 가볍게 알아볼게요!</p>
           </div>
         </div>
-        <button type="button" class="kawaii-btn w-full py-5 text-2xl font-black" onclick="goToStep(1)">
-          신청 시작하기
-        </button>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button type="button" class="kawaii-btn flex-1 py-4 text-2xl font-black flex items-center justify-center" onclick="goToStep(1)">
+            지원하기 &rarr;
+          </button>
+          <a href="gallery.html" class="kawaii-btn-secondary flex-1 py-4 flex flex-col items-center justify-center text-decoration-none">
+            <span class="text-sm font-bold text-gray-500 mb-1">モシモシの日常 &nearr;</span>
+            <span class="text-2xl font-black" style="color: var(--text-color);">모시모시의 일상</span>
+          </a>
+        </div>
       </div>
 
       <!-- STEP 1 -->

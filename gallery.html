@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>モシモシの日常 - 모시모시의 일상</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg-color: #FFF9F0; 
+      --text-color: #5D4A44; 
+      --accent-main: #FF7E67; 
+      --accent-sub: #FFD93D; 
+      --accent-light: #FFDFD9; 
+    }
+    
+    body {
+      background-color: var(--bg-color);
+      background-image: radial-gradient(var(--accent-sub) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--text-color);
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
+    
+    .kawaii-box {
+      background-color: white;
+      border: 3px solid var(--text-color);
+      border-radius: 24px;
+      box-shadow: 6px 6px 0px var(--accent-light);
+    }
+    
+    .kawaii-btn-secondary {
+      background-color: white;
+      color: var(--text-color);
+      border: 3px solid var(--text-color);
+      border-radius: 9999px;
+      box-shadow: 4px 4px 0px var(--text-color);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    .kawaii-btn-secondary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--text-color);
+    }
+    .kawaii-btn-secondary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--text-color);
+    }
+
+    .photo-card {
+      border: 3px solid var(--text-color);
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: white;
+      box-shadow: 4px 4px 0px var(--text-color);
+      transition: transform 0.2s ease;
+    }
+    
+    .photo-card:hover {
+      transform: translateY(-5px) rotate(-1deg);
+      box-shadow: 6px 6px 0px var(--accent-main);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+    }
+
+    .photo-caption {
+      padding: 12px;
+      font-weight: bold;
+      text-align: center;
+      border-top: 3px dashed var(--text-color);
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col p-6 py-12">
+  <div class="max-w-5xl mx-auto w-full">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-12 gap-4">
+      <h1 class="text-4xl sm:text-5xl font-black">
+        <span class="text-lg block text-gray-500 mb-2 font-bold">モシモシの日常</span>
+        모시모시의 일상 📸
+      </h1>
+      <a href="index.html" class="kawaii-btn-secondary px-6 py-3 font-bold text-xl">
+        &larr; 지원하기로 돌아가기
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+      <div class="photo-card">
+        <img src="assets/photo1.jpg" alt="애니 성지순례">
+        <div class="photo-caption">영화관에서 덕질하기! ✨</div>
+      </div>
+      <div class="photo-card">
+        <img src="assets/photo2.jpg" alt="발 맞춰서">
+        <div class="photo-caption">다 같이 둥글게 모여서 👟</div>
+      </div>
+      <div class="photo-card">
+        <img src="assets/photo3.jpg" alt="일본어 메뉴판">
+        <div class="photo-caption">일본 감성 가득한 맛집 탐방 🍛</div>
+      </div>
+      <div class="photo-card">
+        <img src="assets/photo4.jpg" alt="영화 감상">
+        <div class="photo-caption">맛있는 야식과 함께 영화 감상 🎬</div>
+      </div>
+      <div class="photo-card">
+        <img src="assets/photo5.jpg" alt="라멘">
+        <div class="photo-caption">모임 후엔 역시 진한 라멘 한 그릇 🍜</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
