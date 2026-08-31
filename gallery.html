@@ -73,11 +73,26 @@
     }
 
     .photo-caption {
-      padding: 12px;
-      font-weight: bold;
-      text-align: center;
+      padding: 16px;
+      text-align: left;
       border-top: 3px dashed var(--text-color);
-      font-size: 1.1rem;
+    }
+    
+    .caption-author {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--accent-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .caption-text {
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.5;
+      word-break: keep-all;
     }
   </style>
 </head>
@@ -95,44 +110,74 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
       <div class="photo-card">
-        <img src="assets/photo1.jpg" alt="애니 성지순례">
-        <div class="photo-caption">영화관에서 덕질하기! ✨</div>
+        <img src="assets/photo1.jpg" alt="체인소맨 극장판">
+        <div class="photo-caption">
+          <div class="caption-author"><span>😎</span> 1조 조장</div>
+          <div class="caption-text">체인소맨 극장판 레제편 드디어 개봉해서 조원들이랑 같이 보고 왔음!! 역시 같이 보니까 리액션도 두 배로 재밌네요 ㅋㅋㅋ</div>
+        </div>
       </div>
       <div class="photo-card">
-        <img src="assets/photo2.jpg" alt="발 맞춰서">
-        <div class="photo-caption">다 같이 둥글게 모여서 👟</div>
+        <img src="assets/photo2.jpg" alt="발 사진">
+        <div class="photo-caption">
+          <div class="caption-author"><span>📸</span> 3조 운영진</div>
+          <div class="caption-text">날씨 짱 좋은 날 야외에서 한 컷! 처음엔 다들 어색했는데 모임 몇 번 하니까 벌써 신발 취향까지 공유하는 사이가 되어버렸어여 ✌️</div>
+        </div>
       </div>
       <div class="photo-card">
         <img src="assets/photo3.jpg" alt="일본어 메뉴판">
-        <div class="photo-caption">일본 감성 가득한 맛집 탐방 🍛</div>
+        <div class="photo-caption">
+          <div class="caption-author"><span>🍱</span> 4조 쩝쩝박사</div>
+          <div class="caption-text">모임 끝나고 숨겨진 일본 감성 낭낭한 맛집 발견..!! 메뉴판 읽기 스터디한 보람이 있네요. 다음주 모임 장소는 무조건 여기로 추진합니다 ㅋㅋㅋ</div>
+        </div>
       </div>
       <div class="photo-card">
-        <img src="assets/photo4.jpg" alt="영화 감상">
-        <div class="photo-caption">맛있는 야식과 함께 영화 감상 🎬</div>
+        <img src="assets/photo4.jpg" alt="치킨과 영화">
+        <div class="photo-caption">
+          <div class="caption-author"><span>💻</span> 2조 조장</div>
+          <div class="caption-text">오늘 밤은 푸라닭에 할라피뇨 팍팍 추가해서 애니 정주행 달립니다!! 같이 볼 사람 구해요 (1/N)</div>
+        </div>
       </div>
       <div class="photo-card">
         <img src="assets/photo5.jpg" alt="라멘">
-        <div class="photo-caption">모임 후엔 역시 진한 라멘 한 그릇 🍜</div>
+        <div class="photo-caption">
+          <div class="caption-author"><span>🍜</span> 5조 총무</div>
+          <div class="caption-text">열심히 일본어 회화하고 나면 역시 뜨끈하고 진한 돈코츠 라멘 수혈해줘야죠 ㅠㅠ 차슈 덮밥까지 야무지게 클리어 완.</div>
+        </div>
       </div>
       <div class="photo-card">
-        <img src="assets/photo6.jpg" alt="귀여운 새 마스코트">
-        <div class="photo-caption">귀여운 마스코트와 함께 찰칵! 🐤</div>
+        <img src="assets/photo6.jpg" alt="마스코트">
+        <div class="photo-caption">
+          <div class="caption-author"><span>🐥</span> 1조 마스코트</div>
+          <div class="caption-text">입구부터 완전 시선 강탈하는 왕크왕귀 새 ㅋㅋㅋㅋ 같이 사진 찍는데 은근 부끄러웠지만 건져서 뿌듯합니다!</div>
+        </div>
       </div>
       <div class="photo-card">
-        <img src="assets/photo7.jpg" alt="애니 콜라보 카페">
-        <div class="photo-caption">콜라보 카페에서 즐거운 덕질 타임 ☕️</div>
+        <img src="assets/photo7.jpg" alt="블루아카 콜라보 카페">
+        <div class="photo-caption">
+          <div class="caption-author"><span>☕️</span> 3조 덕질담당</div>
+          <div class="caption-text">블루아카이브 콜라보 카페 드디어 다녀옴!! 등신대 완전 예쁘게 뽑혔구 디저트도 생각보다 고퀄이라서 행복한 덕질이었습니다..✨</div>
+        </div>
       </div>
       <div class="photo-card">
         <img src="assets/photo8.jpg" alt="말차 디저트">
-        <div class="photo-caption">따뜻한 차와 달콤한 말차 디저트 🍵</div>
+        <div class="photo-caption">
+          <div class="caption-author"><span>🍵</span> 2조 다도부</div>
+          <div class="caption-text">분위기 미친 카페 발견.. 꾸덕한 말차 케이크에 따뜻한 차 한잔 하면서 일본 여행 계획 짰어요. 얼른 방학 와라 ✈️</div>
+        </div>
       </div>
       <div class="photo-card">
         <img src="assets/photo9.jpg" alt="이치란 라멘">
-        <div class="photo-caption">이치란 라멘 본점에서 호로록 🍜</div>
+        <div class="photo-caption">
+          <div class="caption-author"><span>🌶️</span> 4조 매운맛매니아</div>
+          <div class="caption-text">이치란 라멘 황금 레시피 다들 아시죠? 비밀 소스 듬뿍 넣고 반숙란 필수 ㅠㅠ 일본 현지에서 먹는 그 맛 그대로라 감동이었어요</div>
+        </div>
       </div>
       <div class="photo-card">
         <img src="assets/photo10.jpg" alt="푸딩">
-        <div class="photo-caption">달달하고 탱글한 푸딩으로 마무리! 🍮</div>
+        <div class="photo-caption">
+          <div class="caption-author"><span>🍮</span> 5조 디저트킬러</div>
+          <div class="caption-text">밥 배랑 디저트 배는 따로 있는 거 국룰이잖아요? 영롱한 캐러멜 시럽 뿌려진 푸딩으로 오늘의 모임 완벽하게 마무리! 탱글탱글 미쳤음 ㅠㅠ</div>
+        </div>
       </div>
     </div>
   </div>
